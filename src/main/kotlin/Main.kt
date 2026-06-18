@@ -1,28 +1,55 @@
+private val DEFAULT_RANGE = 1..100
+
 fun main() {
-    val range = 1..100
-    println("Smith numbers between ${range.first} and ${range.last}:")
-    range.filter { isSmithNumber(it) }.forEach(::println)
+    println("Smith numbers between ${DEFAULT_RANGE.first} and ${DEFAULT_RANGE.last}:")
+    findSmithNumbers(DEFAULT_RANGE).forEach(::println)
 }
 
-fun isSmithNumber(num: Int): Boolean {
-    return if (num < 4) false
-    else sumOfDigits(num) == primeFactors(num).sumOf { sumOfDigits(it) }
+fun findSmithNumbers(range: IntRange): List<Int> = range.filter(::isSmithNumber)
+
+fun isSmithNumber(number: Int): Boolean {
+    if (number < 4 || isPrime(number)) return false
+
+    return sumOfDigits(number) == primeFactors(number).sumOf(::sumOfDigits)
 }
 
-fun primeFactors(n: Int): List<Int> {
-    var number = n
-    val factors = mutableListOf<Int>()
-    var i = 2
-    while (i <= number) {
-        while (number % i == 0) {
-            factors.add(i)
-            number /= i
-        }
-        i++
+fun isPrime(number: Int): Boolean {
+    if (number < 2) return false
+    if (number == 2) return true
+    if (number % 2 == 0) return false
+
+    var divisor = 3
+    while (divisor * divisor <= number) {
+        if (number % divisor == 0) return false
+        divisor += 2
     }
+
+    return true
+}
+
+fun primeFactors(number: Int): List<Int> {
+    require(number > 1) { "number must be greater than 1" }
+
+    var remaining = number
+    val factors = mutableListOf<Int>()
+
+    while (remaining % 2 == 0) {
+        factors += 2
+        remaining /= 2
+    }
+
+    var divisor = 3
+    while (divisor * divisor <= remaining) {
+        while (remaining % divisor == 0) {
+            factors += divisor
+            remaining /= divisor
+        }
+        divisor += 2
+    }
+
+    if (remaining > 1) factors += remaining
+
     return factors
 }
 
-fun sumOfDigits(n: Int): Int {
-    return n.toString().sumOf { it - '0' }
-}
+fun sumOfDigits(number: Int): Int = kotlin.math.abs(number).toString().sumOf { it.digitToInt() }
