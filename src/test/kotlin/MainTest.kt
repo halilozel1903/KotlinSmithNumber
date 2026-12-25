@@ -36,4 +36,11 @@ class MainTest {
         assertEquals(13, sumOfDigits(85))
         assertEquals(6, sumOfDigits(-123))
     }
+
+    @Test
+    fun `handles numbers close to the Int limits`() {
+        assertTrue(isPrime(Int.MAX_VALUE))
+        assertEquals(listOf(Int.MAX_VALUE), primeFactors(Int.MAX_VALUE))
+        assertEquals(47, sumOfDigits(Int.MIN_VALUE))
+    }
 }

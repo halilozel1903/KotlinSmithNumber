@@ -19,7 +19,7 @@ fun isPrime(number: Int): Boolean {
     if (number % 2 == 0) return false
 
     var divisor = 3
-    while (divisor * divisor <= number) {
+    while (divisor <= number / divisor) {
         if (number % divisor == 0) return false
         divisor += 2
     }
@@ -39,7 +39,7 @@ fun primeFactors(number: Int): List<Int> {
     }
 
     var divisor = 3
-    while (divisor * divisor <= remaining) {
+    while (divisor <= remaining / divisor) {
         while (remaining % divisor == 0) {
             factors += divisor
             remaining /= divisor
@@ -52,4 +52,4 @@ fun primeFactors(number: Int): List<Int> {
     return factors
 }
 
-fun sumOfDigits(number: Int): Int = kotlin.math.abs(number).toString().sumOf { it.digitToInt() }
+fun sumOfDigits(number: Int): Int = kotlin.math.abs(number.toLong()).toString().sumOf { it.digitToInt() }

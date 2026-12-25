@@ -1,5 +1,7 @@
 # Kotlin Smith Number
 
+[![CI](https://github.com/halilozel1903/KotlinSmithNumber/actions/workflows/ci.yml/badge.svg)](https://github.com/halilozel1903/KotlinSmithNumber/actions/workflows/ci.yml)
+
 A **Smith number** is a composite number whose digit sum is equal to the digit sum of its prime factorization, counted with multiplicity.
 
 For example, `85` is a Smith number:
@@ -12,15 +14,12 @@ Prime numbers are **not** Smith numbers, even when their own digit sum matches t
 
 ## Requirements
 
-- JDK 21 or newer
-- Gradle 9.5.x or newer compatible with Kotlin 2.4.0
-
-This project uses the Kotlin JVM Gradle plugin `2.4.0`.
+JDK 21. The Gradle wrapper downloads Gradle 9.9.4 and Kotlin 2.5.0.
 
 ## Run
 
 ```bash
-gradle run
+./gradlew run
 ```
 
 Default output:
@@ -38,7 +37,7 @@ Smith numbers between 1 and 100:
 ## Test
 
 ```bash
-gradle test
+./gradlew test
 ```
 
 ## Project structure
@@ -50,24 +49,4 @@ src/test/kotlin/MainTest.kt  # Unit tests for detection, factoring, and digit su
 
 ## License
 
-MIT License
-
-Copyright (c) 2023 Halil OZEL
-
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
-
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
-
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
+MIT. See [LICENSE](LICENSE).
