@@ -24,15 +24,7 @@ JDK 21. The Gradle wrapper downloads Gradle 9.9.4 and Kotlin 2.5.0.
 
 Default output:
 
-```text
-Smith numbers between 1 and 100:
-4
-22
-27
-58
-85
-94
-```
+<img src="docs/screenshots/output.png" width="562" alt="Terminal with the output of ./gradlew -q run">
 
 ## Test
 
